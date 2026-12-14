@@ -22,7 +22,7 @@ IMG_DIR = AQUI / "img_poster"
 GRAF_DIR = IMG_DIR / "graficas"
 GRAF_DIR.mkdir(parents=True, exist_ok=True)
 
-GITHUB_URL = "https://github.com/SchayanneDevp/Panel_PWT_Econometria_II"  # editable
+GITHUB_URL = "https://github.com/SchayanneDevp/Panel-PWT" # editable
 
 # ---------------------------------------------------------------------------
 # 1. Cargar panel y estimar
