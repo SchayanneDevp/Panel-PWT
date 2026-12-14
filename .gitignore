@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments & Conda
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Jupyter & VSCode
+.ipynb_checkpoints/
+.vscode/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Outputs temporales / duplicados de parquet
+*.parquet
+*.log
+~$*
+
+# Playwright / temporal
+reporte_pdf/plantilla.html
+reporte_pdf/Informe_Trabajo2_Panel_PWT_copia.pdf

@@ -1,0 +1,55 @@
+name: Reproducibility CI - Panel PWT 11.0
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install Playwright Chromium
+        run: |
+          python -m playwright install --with-deps chromium
+
+      - name: Run econometric pipeline & generate figures/QR/JS
+        run: |
+          python reporte_pdf/01_extraer_resultados.py
+
+      - name: Export poster to PDF
+        run: |
+          python reporte_pdf/02_exportar_pdf.py
+
+      - name: Verify outputs exist
+        run: |
+          test -f reporte_pdf/Informe_Trabajo2_Panel_PWT.pdf
+          test -f reporte_pdf/datos_reporte.js
+          ls -lh reporte_pdf/Informe_Trabajo2_Panel_PWT.pdf
+
+      - name: Upload PDF and figures as artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Informe-Trabajo2-Panel-PWT
+          path: |
+            reporte_pdf/Informe_Trabajo2_Panel_PWT.pdf
+            reporte_pdf/datos_reporte.js
+            reporte_pdf/img_poster/graficas/*.png
+            output/tables/*.csv

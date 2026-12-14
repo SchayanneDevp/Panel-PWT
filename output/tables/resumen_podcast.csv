@@ -1,0 +1,9 @@
+Prueba / Parámetro,Estadístico / Valor
+Hausman (FE vs RE),χ²=126.13 (p=0.000)
+BP-LM (Pooled vs RE),LM=233.74 (p=0.000)
+F efectos de tiempo,F=3.11 (p=0.0018)
+Breusch-Pagan (heteroced.),LM=17.59 (p=0.0035)
+Pesaran CD (dep. transversal),CD=-7.85 (p=0.000)
+β convergencia (FE-DK),"-0.1629 (EE=0.0332, p=0.000)"
+Velocidad anual (λ),3.56% anual
+Vida media,19.5 años
