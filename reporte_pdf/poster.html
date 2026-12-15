@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Póster – Convergencia económica (Panel PWT 11.0)</title>
+<title>Póster – Convergencia e Inversión (Panel PWT 11.0)</title>
 <script src="datos_reporte.js"></script>
 <style>
     :root {
-        --dark: #0f172a;       /* Slate 900 (Data Analyst dark) */
-        --slate: #1e293b;      /* Slate 800 */
-        --teal: #0d9488;       /* Teal 600 (acento principal) */
-        --teal-light: #ccfbf1; /* Teal 100 */
-        --amber: #f59e0b;      /* Amber 500 (KPI / resaltados) */
-        --bg: #f8fafc;         /* Fondo tarjetas */
+        --dark: #0f172a;
+        --slate: #1e293b;
+        --teal: #0d9488;
+        --teal-light: #ccfbf1;
+        --amber: #f59e0b;
+        --bg: #f8fafc;
         --border: #cbd5e1;
         --text: #0f172a;
         --muted: #475569;
+        --danger: #b91c1c;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -35,7 +36,6 @@
         flex-direction: column;
     }
 
-    /* --- Encabezado Data Analyst --- */
     header {
         height: 146px;
         flex: none;
@@ -48,292 +48,117 @@
         border-bottom: 8px solid var(--teal);
         gap: 20px;
     }
-    .brand {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        flex: none;
-    }
+    .brand { display: flex; align-items: center; gap: 18px; flex: none; }
     .logo-slot {
-        width: 104px;
-        height: 104px;
-        background: #ffffff;
-        border-radius: 12px;
-        padding: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        width: 104px; height: 104px;
+        background: #ffffff; border-radius: 12px; padding: 8px;
+        display: flex; align-items: center; justify-content: center;
         box-shadow: 0 4px 12px rgba(0,0,0,.35);
-        overflow: hidden;
-        flex: none;
+        overflow: hidden; flex: none;
     }
-    .logo-slot img {
-        max-width: 100%;
-        max-height: 100%;
-        object-fit: contain;
-    }
-    .logo-fallback {
-        font-size: 13px;
-        color: var(--dark);
-        font-weight: 800;
-        text-align: center;
-        line-height: 1.15;
-    }
-    .titles h1 {
-        margin: 0;
-        font-size: 37px;
-        line-height: 1.08;
-        letter-spacing: -0.3px;
-    }
-    .titles p {
-        margin: 4px 0 0;
-        font-size: 18.5px;
-        color: #cbd5e1;
-    }
-    .author-line {
-        margin-top: 4px;
-        font-size: 17.5px;
-        color: #5eead4; /* Teal 300 */
-        font-weight: 600;
-    }
+    .logo-slot img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .logo-fallback { font-size: 13px; color: var(--dark); font-weight: 800; text-align: center; line-height: 1.15; }
+    .titles h1 { margin: 0; font-size: 36px; line-height: 1.08; letter-spacing: -0.3px; }
+    .titles p { margin: 4px 0 0; font-size: 18px; color: #cbd5e1; }
+    .author-line { margin-top: 4px; font-size: 17.5px; color: #5eead4; font-weight: 600; }
 
-    .kpis {
-        display: flex;
-        gap: 12px;
-        flex: none;
-    }
+    .kpis { display: flex; gap: 10px; flex: none; }
     .kpi {
         background: rgba(255,255,255,.08);
         border: 1px solid rgba(94,234,212,.28);
-        border-radius: 12px;
-        padding: 8px 18px;
-        text-align: center;
-        min-width: 142px;
+        border-radius: 12px; padding: 8px 14px; text-align: center; min-width: 138px;
     }
-    .kpi b {
-        display: block;
-        font-size: 34px;
-        color: var(--amber);
-        font-variant-numeric: tabular-nums;
-    }
-    .kpi span {
-        font-size: 15.5px;
-        color: #e2e8f0;
-    }
+    .kpi b { display: block; font-size: 30px; color: var(--amber); font-variant-numeric: tabular-nums; }
+    .kpi span { font-size: 14.5px; color: #e2e8f0; }
 
-    /* --- Grid principal de 4 COLUMNAS (más aire) --- */
     main {
-        flex: 1;
-        min-height: 0;
+        flex: 1; min-height: 0;
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
+        gap: 15px;
         padding: 14px 22px 0;
     }
-    .col {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        min-height: 0;
-    }
+    .col { display: flex; flex-direction: column; gap: 11px; min-height: 0; }
     .card {
         background: var(--bg);
         border: 1px solid #e2e8f0;
         border-left: 7px solid var(--teal);
         border-radius: 0 10px 10px 0;
-        padding: 11px 14px;
-        font-size: 19px;
-        line-height: 1.27;
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        overflow: hidden;
+        padding: 10px 13px;
+        font-size: 18px; line-height: 1.25;
+        display: flex; flex-direction: column; min-height: 0; overflow: hidden;
         box-shadow: 0 2px 6px rgba(15,23,42,.04);
     }
     .card h2 {
-        margin: 0 0 5px;
-        font-size: 24px;
-        color: var(--dark);
-        flex: none;
-        display: flex;
-        gap: 9px;
-        align-items: center;
-        letter-spacing: -0.2px;
+        margin: 0 0 5px; font-size: 23px; color: var(--dark);
+        flex: none; display: flex; gap: 8px; align-items: center; letter-spacing: -0.2px;
     }
     .badge {
-        background: var(--teal);
-        color: #fff;
-        border-radius: 8px;
-        min-width: 36px;
-        height: 36px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 19px;
-        font-weight: 800;
+        background: var(--teal); color: #fff; border-radius: 8px;
+        min-width: 34px; height: 34px; display: inline-flex; align-items: center;
+        justify-content: center; font-size: 18px; font-weight: 800;
     }
     .txt { flex: none; }
     .txt p { margin: 3px 0; }
-    .txt ul { margin: 3px 0; padding-left: 22px; }
+    .txt ul { margin: 3px 0; padding-left: 20px; }
     .txt li { margin: 2px 0; }
 
-    .imgs {
-        flex: 1;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        margin-top: 4px;
-    }
-    .fig {
-        flex: 1 1 0;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-    }
+    .imgs { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+    .fig { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
     .fig img {
-        flex: 1;
-        min-height: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        background: #ffffff;
-        border-radius: 8px;
-        border: 1px solid #cbd5e1;
-        box-shadow: 0 2px 6px rgba(15,23,42,.08);
+        flex: 1; min-height: 0; width: 100%; height: 100%;
+        object-fit: contain; background: #ffffff; border-radius: 8px;
+        border: 1px solid #cbd5e1; box-shadow: 0 2px 6px rgba(15,23,42,.08);
         cursor: zoom-in;
     }
-    .fig .cap {
-        flex: none;
-        font-size: 15.5px;
-        color: var(--muted);
-        font-style: italic;
-        text-align: center;
-        margin-top: 2px;
-    }
+    .fig .cap { flex: none; font-size: 14.5px; color: var(--muted); font-style: italic; text-align: center; margin-top: 2px; }
     .eq {
         font-family: 'Cambria Math', 'Times New Roman', serif;
-        font-size: 19px;
-        line-height: 1.38;
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 8px;
-        padding: 7px 10px;
-        margin: 4px 0;
+        font-size: 17.5px; line-height: 1.35; background: #ffffff;
+        border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 9px; margin: 4px 0;
     }
 
-    table.t {
-        border-collapse: collapse;
-        width: 100%;
-        font-size: 16.5px;
-        background: #ffffff;
-    }
-    table.t th {
-        background: var(--dark);
-        color: #f8fafc;
-        padding: 4px 5px;
-        font-size: 15.5px;
-    }
-    table.t td {
-        padding: 3px 5px;
-        text-align: center;
-        border-bottom: 1px solid #e2e8f0;
-    }
+    table.t { border-collapse: collapse; width: 100%; font-size: 15.5px; background: #ffffff; }
+    table.t th { background: var(--dark); color: #f8fafc; padding: 4px 4px; font-size: 14.5px; }
+    table.t td { padding: 3px 4px; text-align: center; border-bottom: 1px solid #e2e8f0; }
     table.t td:first-child { text-align: left; font-weight: 600; }
-    table.t tr.pk td {
-        background: var(--teal-light);
-        font-weight: 700;
-        color: var(--dark);
-    }
+    table.t tr.pk td { background: var(--teal-light); font-weight: 700; color: var(--dark); }
 
-    /* --- Footer 4 tarjetas --- */
     footer {
-        height: 242px;
-        flex: none;
+        height: 244px; flex: none;
         display: grid;
         grid-template-columns: 1.25fr 1fr 1.05fr .85fr;
-        gap: 16px;
-        padding: 12px 22px 14px;
+        gap: 15px; padding: 11px 22px 14px;
     }
     .concl { background: #f0fdfa; border-left-color: var(--dark); }
-    .refs { font-size: 15px !important; line-height: 1.22 !important; }
-    .gh a {
-        color: var(--teal);
-        font-weight: 700;
-        word-break: break-all;
-        font-size: 16.5px;
-    }
-    .gh .imgs {
-        flex-direction: row;
-        justify-content: center;
-        align-items: center;
-        gap: 12px;
-    }
-    .gh .fig { max-width: 112px; }
+    .refs { font-size: 14.5px !important; line-height: 1.2 !important; }
+    .gh a { color: var(--teal); font-weight: 700; word-break: break-all; font-size: 16px; }
+    .gh .imgs { flex-direction: row; justify-content: center; align-items: center; gap: 12px; }
+    .gh .fig { max-width: 108px; }
     .gh .fig img { box-shadow: none; border: none; }
     .hi { color: var(--teal); font-weight: 700; }
+    .warn { color: var(--danger); font-weight: 700; }
 
-    #draw {
-        position: absolute;
-        inset: 0;
-        width: 3200px;
-        height: 1800px;
-        pointer-events: none;
-        z-index: 50;
-    }
+    #draw { position: absolute; inset: 0; width: 3200px; height: 1800px; pointer-events: none; z-index: 50; }
     .pen #draw { pointer-events: auto; cursor: crosshair; }
 
     .toolbar {
-        opacity: .3;
-        transition: opacity .2s;
-        position: fixed;
-        right: 4px;
-        top: 50%;
-        transform: translateY(-50%);
-        flex-direction: column;
-        display: flex;
-        gap: 8px;
-        z-index: 1000;
-        background: rgba(15,23,42,.92);
-        padding: 10px 6px;
-        border-radius: 30px;
-        align-items: center;
+        opacity: .3; transition: opacity .2s; position: fixed; right: 4px; top: 50%;
+        transform: translateY(-50%); flex-direction: column; display: flex; gap: 8px;
+        z-index: 1000; background: rgba(15,23,42,.92); padding: 10px 6px;
+        border-radius: 30px; align-items: center;
     }
     .toolbar:hover { opacity: 1; }
-    .toolbar button, .toolbar input {
-        height: 36px;
-        border: 0;
-        border-radius: 18px;
-        font-size: 17px;
-        cursor: pointer;
-    }
-    .toolbar button {
-        width: 44px;
-        padding: 0;
-        background: #ffffff;
-        color: var(--dark);
-        font-weight: 600;
-    }
+    .toolbar button, .toolbar input { height: 36px; border: 0; border-radius: 18px; font-size: 17px; cursor: pointer; }
+    .toolbar button { width: 44px; padding: 0; background: #ffffff; color: var(--dark); font-weight: 600; }
     .toolbar button.on { background: var(--amber); color: var(--dark); }
     .toolbar input { width: 40px; padding: 0; background: none; }
 
     #lb {
-        position: fixed;
-        inset: 0;
-        background: rgba(0,0,0,.92);
-        display: none;
-        align-items: center;
-        justify-content: center;
-        z-index: 2000;
-        overflow: hidden;
-        cursor: zoom-out;
+        position: fixed; inset: 0; background: rgba(0,0,0,.92); display: none;
+        align-items: center; justify-content: center; z-index: 2000; overflow: hidden; cursor: zoom-out;
     }
-    #lb img {
-        max-width: 94vw;
-        max-height: 94vh;
-        background: #ffffff;
-        transition: transform .1s;
-    }
+    #lb img { max-width: 94vw; max-height: 94vh; background: #ffffff; transition: transform .1s; }
 
     @media print {
         @page { size: 3200px 1800px; margin: 0; }
@@ -359,7 +184,7 @@
                 </div>
                 <div class="titles">
                     <h1 contenteditable="true">¿Están convergiendo los países en ingreso?</h1>
-                    <p contenteditable="true">Panel PWT 11.0 · 115 países (1970–2019) · Efectos Fijos de dos vías + Driscoll-Kraay</p>
+                    <p contenteditable="true">Panel PWT 11.0 · 115 países (1970–2019) · FE dos vías + cluster país · Cotas de Bond</p>
                     <div class="author-line" contenteditable="true">
                         <b>Luis David Guevara</b> &nbsp;|&nbsp; Universidad Nacional de Colombia &nbsp;|&nbsp; Econometría II · Trabajo 2
                     </div>
@@ -388,17 +213,16 @@
     const D = (typeof datosReporte !== "undefined") ? datosReporte : null;
     const G = "img_poster/graficas/";
 
-    // 4 COLUMNAS balanceadas
     const COLS = [
-        // COLUMNA 1: Motivación, Datos y Colombia
+        // COLUMNA 1
         [
             { b: "1", h: "Pregunta económica", w: 0, html: `
                 <p>¿Por qué unos países pobres alcanzan a los ricos y otros no? Bajo <span class="hi">Solow (1956)</span> y convergencia condicional (<span class="hi">Barro &amp; Sala-i-Martin, 1992; Islam, 1995</span>), el retorno marginal del capital es mayor donde hay menor PIB por trabajador.</p>
-                <p><b>Pregunta:</b> ¿existe convergencia condicional entre países y qué papel cumple la inversión?</p>` },
+                <p><b>Pregunta:</b> ¿existe convergencia condicional y qué papel cumple la inversión?</p>` },
 
-            { b: "2", h: "Datos PWT 11.0 y subpanel", w: 0, html: D ? `
+            { b: "2", h: "Datos PWT 11.0, subpanel y filtro", w: 0, html: D ? `
                 <p>Penn World Table 11.0 (Feenstra et al., 2015). Panel balanceado de <b>${D.N} países</b> (incluida <b>Colombia</b>), 1970–2019 en bloques de 5 años.</p>
-                <p><b>T = ${D.T_bloques} bloques</b> (1 rezagado), <b>NT = ${D.obs} obs</b> efectivas. Filtro <code>i_outlier</code> y exclusión 2020–2023 por COVID-19.</p>
+                <p><b>T = ${D.T_bloques} bloques</b> (1 rezagado), <b>NT = ${D.obs} obs</b>. Se excluyeron <b>2020–2023</b> (COVID).</p>
                 <table class="t" style="margin-top:4px;">
                     <tr><th>Periodo</th><th>T (5y)</th><th>N</th><th>NT (5y)</th></tr>
                     <tr><td>1960–2019</td><td>12</td><td>104</td><td>1.248</td></tr>
@@ -406,16 +230,16 @@
                     <tr><td>1980–2019</td><td>8</td><td>129</td><td>1.032</td></tr>
                     <tr><td>1990–2019</td><td>6</td><td>145</td><td>870</td></tr>
                 </table>
-                <p style="font-size:16px; margin-top:4px;">* Tras filtrar atípicos quedan <b>115</b>. Con rezago: 1.035 obs.</p>` : "" },
+                <p style="font-size:15px; margin-top:4px;"><span class="warn">Nota:</span> filtro <code>i_outlier</code> excluye <b>14 países</b> (ARG, VEN, IRN, NGA, VNM, IRQ, etc.) de forma no aleatoria. Con rezago: <b>1.035 obs</b>.</p>` : "" },
 
-            { h: "Colombia vs mundo", w: 1.85, imgs: [[G + "fig4_colombia.png", "Fig. 1. Trayectoria de Colombia frente al promedio de 115 países."]] }
+            { h: "Colombia vs mundo", w: 1.7, imgs: [[G + "fig4_colombia.png", "Fig. 1. Trayectoria del PIB pc: Colombia vs. promedio de 115 países."]] }
         ],
 
-        // COLUMNA 2: Convergencia y Especificación
+        // COLUMNA 2
         [
-            { b: "①", h: "Convergencia incondicional vs condicional", w: 2.15, html: `
-                <p>En crudo la pendiente es casi plana; al quitar el efecto fijo país (<i>a</i><sub>i</sub>) emerge la <b>convergencia condicional</b>.</p>`,
-              imgs: [[G + "fig1_convergencia.png", "Fig. 2. Convergencia incondicional vs. β condicional FE (-0.1629)."]] },
+            { b: "①", h: "Convergencia incondicional vs condicional", w: 1.95, html: `
+                <p>En crudo la pendiente es plana. Al controlar por efecto fijo país (<i>a</i><sub>i</sub>) y controles, β cae en <b>cotas de Bond [${D ? D.beta_fe : ""}, ${D ? D.beta_pooled : ""}]</b>.</p>`,
+              imgs: [[G + "fig1_convergencia.png", "Fig. 2. Convergencia incondicional, cotas de Bond y AH-IV."]] },
 
             { b: "②", h: "Especificación y selección", w: 0, html: D ? `
                 <div class="eq">
@@ -423,80 +247,81 @@
                 </div>
                 <ul>
                     <li><b>BP-LM (Pooled vs RE):</b> LM = ${D.tests.bp_lm_stat} (p &lt; 0.001) → rechaza Pooled.</li>
-                    <li><b>Hausman (FE vs RE):</b> χ² = ${D.tests.hausman_stat} (p &lt; 0.001) → <b>FE</b>.</li>
-                    <li><b>F efectos tiempo:</b> F = ${D.tests.f_time_stat} (p = 0.0018) → <b>FE dos vías</b>.</li>
+                    <li><b>Hausman robusto (Mundlak):</b> χ²(5) = ${D.tests.mundlak_stat} (p &lt; 0.001) → <b>FE</b>.</li>
+                    <li><b>F efectos tiempo:</b> F = ${D.tests.f_time_stat} (p = ${D.tests.f_time_p}) → <b>FE dos vías</b>.</li>
+                    <li><b>Pesaran CD corregido:</b> ${D.tests.cd_stat} (p = ${D.tests.cd_p}) → sin dependencia transversal → errores <b>cluster por país</b>.</li>
                 </ul>` : "" },
 
             { h: "Construcción PWT 11.0", w: 0, html: `
                 <ul>
-                    <li><b>y_pc</b> = rgdpna / pop; Δln(y) entre bloques.</li>
+                    <li><b>y_pc</b> = rgdpna / pop; Δln(y) entre bloques de 5 años.</li>
                     <li><b>openness</b> = csh_x − csh_m (<code>csh_m</code> viene negativo en PWT 11.0).</li>
                     <li>Controles: inversión (<code>csh_i</code>), gasto gobierno (<code>csh_g</code>), capital humano (<code>hc</code>).</li>
+                    <li>Pooled y RE incluyen <b>constante</b> (evita forzar intercepto a 0).</li>
                 </ul>` }
         ],
 
-        // COLUMNA 3: Comparación de Modelos e Interpretación
+        // COLUMNA 3
         [
-            { b: "③", h: "Comparación de modelos", w: 1.45, html: `<table class="t" id="tabla-modelos">
-                <tr><th>Variable</th><th>Pooled</th><th>RE</th><th>FE</th><th>FD</th></tr>
+            { b: "③", h: "Comparación de modelos (con constante)", w: 1.35, html: `<table class="t" id="tabla-modelos">
+                <tr><th>Variable</th><th>Pooled</th><th>RE</th><th>FE</th><th>AH-IV</th></tr>
             </table>` },
 
-            { b: "④", h: "Efectos Fijos + Driscoll-Kraay", w: 2.05, imgs: [[G + "fig2_coeficientes_fe.png", "Fig. 3. Coeficientes FE dos vías + Driscoll-Kraay (IC 95%)."]] },
+            { b: "④", h: "Efectos Fijos + cluster país", w: 1.75, imgs: [[G + "fig2_coeficientes_fe.png", "Fig. 3. Coeficientes FE dos vías con EE agrupados por país (IC 95%)."]] },
 
-            { h: "Interpretación económica", w: 0, html: D ? `
-                <p><b>β = ${D.beta_conv}***</b> (EE DK = ${D.beta_se_dk}) → velocidad λ = <b>${D.lam_pct}% anual</b>, vida media = <b>${D.half_life} años</b>.</p>
-                <p><b>Inversión = ${D.csh_i}***</b>: +10 pp en csh_i → ~6.1 pp más de crecimiento quinquenal (~1.2 pp/año).</p>` : "" }
+            { h: "Cotas de Bond y Anderson-Hsiao", w: 0, html: D ? `
+                <p><b>Nickell con T=9:</b> sesgo ≈ (1+φ)/(T−1) ≈ <b>0.2</b>, del tamaño de β. FE sesga hacia abajo; Pooled con constante sesga hacia arriba.</p>
+                <p><b>β ∈ [${D.beta_fe}, ${D.beta_pooled}]</b> → velocidad λ ∈ <b>[${D.lam_min}%, ${D.lam_max}%]</b> anual; vida media ∈ <b>[${D.hl_min}, ${D.hl_max}] años</b>.</p>
+                <p><b>AH-IV:</b> niveles β = ${D.beta_ah1} (EE ${D.se_ah1}, F = ${D.f_ah1}); diferencias β = ${D.beta_ah2} (EE ${D.se_ah2}, F = ${D.f_ah2}) → no concluyente sobre convergencia.</p>
+                <p><b>Inversión robusta:</b> ${D.csh_i_fe} (FE) · ${D.csh_i_fe_static} (FE estático) · ${D.inv_ah1} (AH).</p>` : "" }
         ],
 
-        // COLUMNA 4: Inversión, Diagnóstico y Robustez
+        // COLUMNA 4
         [
-            { b: "⑤", h: "Motor: Inversión", w: 2.05, html: `<p>La inversión sobre PIB es el canal significativo en el mediano plazo en FE.</p>`,
+            { b: "⑤", h: "Motor robusto: Inversión", w: 1.45, html: `<p>+10 pp en inversión/PIB → ~+6.1 pp por bloque (~1.2 pp/año). Robusto al sesgo de Nickell.</p>`,
               imgs: [[G + "fig3_inversion.png", "Fig. 4. Inversión (% PIB) vs crecimiento Δln(PIB pc)."]] },
 
-            { h: "Supuestos y correcciones", w: 0, html: D ? `
+            { h: "Supuestos y diagnósticos", w: 0, html: D ? `
                 <table class="t">
                     <tr><th>Prueba</th><th>Estad.</th><th>p</th><th>Decisión</th></tr>
-                    <tr><td>BP (heteroc.)</td><td>${D.tests.bp_het_stat}</td><td>0.0035</td><td>Robustez DK</td></tr>
-                    <tr><td>Pesaran CD</td><td>${D.tests.cd_stat}</td><td>0.0000</td><td>Dependencia transv. → DK</td></tr>
-                    <tr><td>Autocorr. FD</td><td>ρ=${D.tests.ar_rho}</td><td>0.7895</td><td>Sin autocorr.</td></tr>
-                    <tr><td>Jarque-Bera</td><td>${D.tests.jb_stat.toFixed(0)}</td><td>0.0000</td><td>TCL válido (N=115)</td></tr>
+                    <tr><td>BP (heteroc. FE)</td><td>${D.tests.bp_het_stat}</td><td>${D.tests.bp_het_p}</td><td>Cluster país</td></tr>
+                    <tr><td>Pesaran CD (corr.)</td><td>${D.tests.cd_stat}</td><td>${D.tests.cd_p}</td><td>Sin dep. transv.</td></tr>
+                    <tr><td>Breusch-Godfrey</td><td>${D.tests.bg_stat}</td><td>${D.tests.bg_p}</td><td>Autocorr. residuos FE</td></tr>
+                    <tr><td>Jarque-Bera</td><td>${D.tests.jb_stat}</td><td>${D.tests.jb_p}</td><td>No normal; TCL (N=115)</td></tr>
                 </table>` : "" },
 
-            { h: "Capital humano, apertura y FD", w: 0, html: `
-                <p>En bloques de 5 años, <code>hc</code>, <code>csh_g</code> y <code>openness</code> varían muy lentamente dentro de cada país; su efecto de largo plazo queda absorbido por (<i>a</i><sub>i</sub>). FD vuelve a diferenciar el crecimiento quinquenal (dinámica de 2.ª diferencia); el modelo principal es <b>FE de dos vías + Driscoll-Kraay</b>.</p>` }
+            { h: "Normalidad (QQ-plot)", w: 1.2, imgs: [[G + "fig5_normalidad.png", "Fig. 5. Histograma y QQ-plot de residuos FE."]] }
         ]
     ];
 
-    // Pie de página
     const FOOT = [
         { c: "concl", h: "Conclusiones", html: D ? `
             <ul>
-                <li>Existe <b>convergencia condicional robusta</b>: β = <b>${D.beta_conv}***</b>; velocidad <b>${D.lam_pct}% anual</b> y vida media <b>${D.half_life} años</b>.</li>
-                <li>La <b>inversión/PIB</b> (${D.csh_i}***) es el motor identificable: +10 pp → ~+6.1 pp por bloque.</li>
-                <li>Pooled y RE subestiman la convergencia (~-0.012) por omitir el efecto fijo país.</li>
+                <li><b>No</b> se sostiene “convergencia robusta”: con T=9 el sesgo de Nickell (~0.2) y la imprecisión del IV impiden separar convergencia de ausencia. β está acotado entre <b>${D.beta_fe}</b> (FE) y <b>${D.beta_pooled}</b> (Pooled con const.); λ entre <b>${D.lam_min}% y ${D.lam_max}%</b>; vida media entre <b>${D.hl_min} y ${D.hl_max} años</b>.</li>
+                <li><b>Sí</b> es robusta la <b>inversión/PIB</b>: <b>${D.csh_i_fe}</b> en FE y <b>${D.csh_i_fe_static}</b> en FE estático → se asocia positivamente con el crecimiento.</li>
             </ul>` : "" },
-        { h: "Limitaciones y extensiones", html: `
+        { h: "Limitaciones", html: D ? `
             <ul>
-                <li>T = 9 bloques → sesgo de Nickell ~1/T ≈ 11% en FE dinámico.</li>
-                <li>PWT 11.0 usa interpolación/extrapolación y PPP 2021; se excluyó 2020–2023.</li>
-                <li>Extensiones: panel anual 1970–2019, GMM Arellano-Bond, calidad institucional.</li>
-            </ul>` },
+                <li>T = 9 bloques → sesgo de Nickell ≈ (1+φ)/(T−1) ≈ 0.2.</li>
+                <li>Filtro <code>i_outlier</code> elimina 14 países no aleatorios (ARG, VEN, IRN, NGA, VNM, IRQ…).</li>
+                <li>Anderson-Hsiao: F 1.ª etapa = ${D.f_ah1} (niveles) y ${D.f_ah2} (diferencias).</li>
+                <li>PWT PPP 2021 e interpolación/extrapolación; exclusión 2020–2023.</li>
+            </ul>` : "" },
         { c: "refs", h: "Referencias", html: `
             Feenstra, Inklaar &amp; Timmer (2015), <i>AER</i>, PWT 11.0.<br>
-            Solow (1956), <i>QJE</i>; Barro &amp; Sala-i-Martin (1992), <i>JPE</i>.<br>
-            Islam (1995), <i>QJE</i>; Wooldridge (2010), <i>Econometric Analysis of Cross Section and Panel Data</i>.<br>
-            Driscoll &amp; Kraay (1998); Pesaran (2004).<br>
+            Solow (1956), <i>QJE</i>; Barro &amp; Sala-i-Martin (1992), <i>JPE</i>; Islam (1995), <i>QJE</i>.<br>
+            Mundlak (1978); Bond (2002); Anderson &amp; Hsiao (1981); Wooldridge (2010).<br>
+            Pesaran (2004); Driscoll &amp; Kraay (1998).<br>
             Datos: Penn World Table 11.0 (ggdc.net/pwt).` },
         { c: "gh", h: "Código y GitHub",
           html: D ? `
             <p>Repositorio reproducible:</p>
             <p><a href="${D.github_url}" target="_blank" contenteditable="true">${D.github_url}</a></p>
-            <p style="font-size:14.5px;">Escanea el QR para clonar:</p>` : "",
+            <p style="font-size:13.5px;">Escanea el QR para clonar:</p>` : "",
           imgs: D ? [["img_poster/qr_github.png", "QR GitHub"]] : []
         }
     ];
 
-    // Render DOM
     const v = Date.now();
     function card(c) {
         const d = document.createElement("div");
@@ -532,13 +357,12 @@
     const foot = document.getElementById("foot");
     FOOT.forEach(c => foot.appendChild(card(c)));
 
-    // KPIs y tabla dinámica
     if (D) {
         document.getElementById("kpis").innerHTML = `
             <div class="kpi"><b>${D.N}</b><span>países (N)</span></div>
             <div class="kpi"><b>${D.obs}</b><span>obs efectivas</span></div>
-            <div class="kpi"><b>${D.beta_conv}</b><span>β convergencia</span></div>
-            <div class="kpi"><b>${D.lam_pct}%</b><span>vel. anual (${D.half_life}a)</span></div>
+            <div class="kpi"><b>[${D.beta_fe}, ${D.beta_pooled}]</b><span>β Bond bounds</span></div>
+            <div class="kpi"><b>${D.csh_i_fe}</b><span>inversión/PIB (FE)</span></div>
         `;
 
         const tbody = document.getElementById("tabla-modelos");
@@ -549,12 +373,11 @@
                     <td>${r.pooled}</td>
                     <td>${r.re}</td>
                     <td class="pk">${r.fe}</td>
-                    <td>${r.fd}</td>
+                    <td>${r.ah || "—"}</td>
                 </tr>`;
         });
     }
 
-    // Zoom, pen, responsive
     const W = 3200, H = 1800, stage = document.getElementById("stage"), wrap = document.getElementById("wrap");
     let sc = 1;
     function fit() {
